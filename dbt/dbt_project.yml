@@ -1,0 +1,13 @@
+name: experimentation
+version: "1.0.0"
+profile: experimentation
+model-paths: ["models"]
+test-paths: ["tests"]
+vars:
+  raw_path: "../data/raw"
+models:
+  experimentation:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

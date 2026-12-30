@@ -1,0 +1,41 @@
+version: 2
+models:
+  - name: stg_users
+    columns:
+      - name: user_id
+        tests: [unique, not_null]
+      - name: market
+        tests:
+          - accepted_values:
+              values: ["IE", "UK", "DE", "ES"]
+      - name: device
+        tests:
+          - accepted_values:
+              values: ["mobile", "desktop"]
+  - name: stg_assignments
+    description: One row per user. A user must sit in exactly one variant.
+    columns:
+      - name: user_id
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              to: ref('stg_users')
+              field: user_id
+      - name: variant
+        tests:
+          - accepted_values:
+              values: ["control", "treatment"]
+  - name: stg_sessions
+    columns:
+      - name: session_id
+        tests: [unique, not_null]
+  - name: stg_leads
+    columns:
+      - name: lead_id
+        tests: [unique, not_null]
+      - name: session_id
+        tests:
+          - relationships:
+              to: ref('stg_sessions')
+              field: session_id

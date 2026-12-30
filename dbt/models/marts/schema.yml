@@ -1,0 +1,18 @@
+version: 2
+models:
+  - name: fct_experiment_users
+    description: One row per exposed user with outcomes after first exposure.
+    columns:
+      - name: user_id
+        tests: [unique, not_null]
+      - name: variant
+        tests:
+          - accepted_values:
+              values: ["control", "treatment"]
+      - name: converted
+        tests:
+          - accepted_values:
+              values: [0, 1]
+  - name: fct_daily_variant_metrics
+    tests:
+      - unique_date_variant
